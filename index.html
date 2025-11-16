@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Третий закон Ньютона. Упражнение 16</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['system-ui', 'ui-sans-serif', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- MathJax -->
+  <script>
+    window.MathJax = {
+      tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]},
+      svg: {fontCache: 'global'}
+    };
+  </script>
+  <script id="MathJax-script" async
+          src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+  </script>
+
+  <style>
+    body {
+      background: radial-gradient(circle at top, #0f172a 0, #020617 45%, #000 100%);
+    }
+    .neon-card {
+      border-radius: 1.25rem;
+      border: 1px solid rgba(56, 189, 248, 0.7);
+      background: radial-gradient(circle at top left,
+      rgba(56, 189, 248, 0.15),
+      rgba(15, 23, 42, 0.95));
+      box-shadow:
+        0 0 24px rgba(56, 189, 248, 0.4),
+        0 0 64px rgba(37, 99, 235, 0.35);
+      backdrop-filter: blur(10px);
+    }
+    .neon-title {
+      text-shadow:
+        0 0 10px rgba(56, 189, 248, 0.9),
+        0 0 20px rgba(59, 130, 246, 0.8);
+    }
+    .neon-button {
+      box-shadow:
+        0 0 12px rgba(45, 212, 191, 0.8),
+        0 0 32px rgba(37, 99, 235, 0.7);
+    }
+    .neon-button:hover {
+      box-shadow:
+        0 0 18px rgba(45, 212, 191, 1),
+        0 0 42px rgba(37, 99, 235, 1);
+    }
+    .task-number {
+      background: linear-gradient(135deg, #22d3ee, #38bdf8);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.9);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen text-sky-50 font-sans">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 space-y-8 md:space-y-10">
+
+    <!-- HEADER -->
+    <header class="text-center space-y-3">
+      <p class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-cyan-400/70 bg-sky-950/70 text-xs sm:text-sm tracking-[0.18em] uppercase text-cyan-200">
+        <span class="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse"></span>
+        Третий закон Ньютона
+      </p>
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-semibold neon-title">
+        Упражнение 16 и «летящий вертолёт»
+      </h1>
+      <p class="max-w-2xl mx-auto text-sky-200/80 text-sm sm:text-base">
+        Неоновая страница-конспект: задачи, важное правило и интересный исторический факт о вертолёте.
+      </p>
+    </header>
+
+    <!-- EXERCISE CARD -->
+    <section class="neon-card p-5 sm:p-7 space-y-5">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h2 class="text-xl sm:text-2xl font-semibold text-cyan-100">
+          Упражнение 16
+        </h2>
+        <span class="text-xs uppercase tracking-[0.2em] text-cyan-300">
+          задачи с раскрывающимся решением
+        </span>
+      </div>
+
+      <!-- Task 1 -->
+      <article class="relative mt-4">
+        <div class="flex items-start gap-3">
+          <div class="task-number flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-slate-950 font-bold">
+            1
+          </div>
+          <div class="space-y-3">
+            <p class="text-sm sm:text-base leading-relaxed">
+              Марат и Асхат тянут верёвку в противоположные стороны с силой
+              <span class="font-semibold text-cyan-200">50&nbsp;Н</span> каждый.
+              Разорвётся ли верёвка, если она выдерживает натяжение до
+              <span class="font-semibold text-cyan-200">80&nbsp;Н</span>?
+            </p>
+
+            <button
+              class="neon-button inline-flex items-center gap-2 px-4 py-1.5 mt-1 rounded-full bg-teал-400/90 text-slate-950 text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] transition-transform hover:-translate-y-0.5"
+              data-solution-btn
+              data-target="solution-1">
+              Показать решение
+              <span class="text-base leading-none">▼</span>
+            </button>
+
+            <div id="solution-1" class="hidden mt-3 text-sm sm:text-base bg-slate-900/70 border border-cyan-500/50 rounded-xl p-4 space-y-2">
+              <p>
+                Каждый из ребят тянет верёвку с силой <span class="font-semibold">50&nbsp;Н</span>.
+                Натяжение верёвки равно силе натяжения с каждой стороны, а не
+                сумме этих сил. Поэтому максимальное натяжение верёвки:
+              </p>
+              <p class="font-mono text-cyan-200">
+                <span class="font-semibold">T = 50&nbsp;Н.</span>
+              </p>
+              <p>
+                Верёвка рассчитана на натяжение до <span class="font-semibold">80&nbsp;Н</span>, значит,
+                условие прочности не нарушается:
+              </p>
+              <p class="font-mono text-cyan-200">
+                50&nbsp;Н &lt; 80&nbsp;Н.
+              </p>
+              <p class="font-semibold text-emerald-300">
+                Ответ: верёвка <u>не разорвётся</u>.
+              </p>
+              <p class="text-xs text-sky-300/80">
+                Комментарий: действие Марата на верёвку и действие верёвки на Марата,
+                как и для Асхата, — это пара сил взаимодействия по третьему закону Ньютона.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Separator -->
+      <div class="h-px bg-gradient-to-r from-sky-500/40 via-cyan-400/80 to-teal-300/40 my-4"></div>
+
+      <!-- Task 2 -->
+      <article class="relative">
+        <div class="flex items-start gap-3">
+          <div class="task-number flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-slate-950 font-bold">
+            2
+          </div>
+          <div class="space-y-3">
+            <p class="text-sm sm:text-base leading-relaxed">
+              При разгрузке машины Ермек выяснил, что один ящик можно
+              сдвинуть с места, если к нему приложить силу не менее чем
+              <span class="font-semibold text-cyan-200">60&nbsp;Н</span>. Определите силу, с которой
+              ящик давит на пол, если коэффициент трения между ящиком и полом
+              равен <span class="font-semibold text-cyan-200">0,3</span>.
+            </p>
+
+            <button
+              class="neon-button inline-flex items-center gap-2 px-4 py-1.5 mt-1 rounded-full bg-teал-400/90 text-slate-950 text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] transition-transform hover:-translate-y-0.5"
+              data-solution-btn
+              data-target="solution-2">
+              Показать решение
+              <span class="text-base leading-none">▼</span>
+            </button>
+
+            <div id="solution-2" class="hidden mt-3 text-sm sm:text-base bg-slate-900/70 border border-cyan-500/50 rounded-xl p-4 space-y-3">
+              <p>
+                Ящик начинает двигаться, когда сила тяги равна максимальной
+                силе трения покоя:
+              </p>
+              <p class="text-cyan-100">
+                $F_{\text{тр}} = \mu N$,
+              </p>
+              <p>
+                где $F_{\text{тр}}$ — сила трения,
+                $\mu = 0{,}3$ — коэффициент трения,
+                $N$ — сила, с которой ящик давит на пол (реакция опоры по модулю).
+              </p>
+              <p>
+                При сдвиге с места сила трения равна приложенной силе:
+                $F_{\text{тр}} = 60 \,\text{Н}$.
+              </p>
+              <p>
+                Выразим $N$:
+              </p>
+              <p class="text-cyan-100">
+                $N = \dfrac{F_{\text{тр}}}{\mu}
+                = \dfrac{60\,\text{Н}}{0{,}3}
+                = 200\,\text{Н}$.
+              </p>
+              <p class="font-semibold text-emerald-300">
+                Ответ: ящик давит на пол с силой
+                <span class="underline">200&nbsp;Н</span>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Separator -->
+      <div class="h-px bg-gradient-to-r from-sky-500/40 via-cyan-400/80 to-teal-300/40 my-4"></div>
+
+      <!-- Task 3 -->
+      <article class="relative">
+        <div class="flex items-start gap-3">
+          <div class="task-number flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-slate-950 font-bold">
+            3
+          </div>
+          <div class="space-y-3">
+            <p class="text-sm sm:text-base leading-relaxed">
+              Марат и Асхат, массы которых <span class="font-semibold text-cyan-200">40&nbsp;кг</span> и
+              <span class="font-semibold text-cyan-200">50&nbsp;кг</span>, стоят на коньках на льду.
+              Марат отталкивается от Асхата с силой
+              <span class="font-semibold text-cyan-200">10&nbsp;Н</span>. Какие ускорения получат
+              мальчики?
+            </p>
+
+            <button
+              class="neon-button inline-flex items-center gap-2 px-4 py-1.5 mt-1 rounded-full bg-teal-400/90 text-slate-950 text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] transition-transform hover:-translate-y-0.5"
+              data-solution-btn
+              data-target="solution-3">
+              Показать решение
+              <span class="text-base leading-none">▼</span>
+            </button>
+
+            <div id="solution-3" class="hidden mt-3 text-sm sm:text-base bg-slate-900/70 border border-cyan-500/50 rounded-xl p-4 space-y-3">
+              <p>
+                Марат действует на Асхата с силой
+                $F = 10\,\text{Н}$. По третьему закону Ньютона Асхат действует
+                на Марата с такой же по модулю силой, но направленной в
+                противоположную сторону:
+              </p>
+              <p class="text-cyan-100">
+                $F_{\text{Марат}} = F_{\text{Асхат}} = 10\,\text{Н}$.
+              </p>
+              <p>
+                Лёд считаем гладким, сила трения пренебрежимо мала, поэтому
+                ускорения мальчиков определяются по второму закону Ньютона:
+              </p>
+              <p class="text-cyan-100">
+                $a = \dfrac{F}{m}$.
+              </p>
+              <p>
+                Для Марата (масса $m_1 = 40\,\text{кг}$):
+              </p>
+              <p class="text-cyan-100">
+                $a_1 = \dfrac{F}{m_1}
+                = \dfrac{10\,\text{Н}}{40\,\text{кг}}
+                = 0{,}25\,\text{м/с}^2$.
+              </p>
+              <p>
+                Для Асхата (масса $m_2 = 50\,\text{кг}$):
+              </p>
+              <p class="text-cyan-100">
+                $a_2 = \dfrac{F}{m_2}
+                = \dfrac{10\,\text{Н}}{50\,\text{кг}}
+                = 0{,}2\,\text{м/с}^2$.
+              </p>
+              <p class="font-semibold text-emerald-300">
+                Ответ: Марат получает ускорение
+                <span class="underline">0,25&nbsp;м/с²</span>,
+                Асхат — ускорение
+                <span class="underline">0,2&nbsp;м/с²</span>, направленные в противоположные стороны.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- IMPORTANT NOTE -->
+    <section class="neon-card p-5 sm:p-7 space-y-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-sky-500/20 border border-sky-300/60 flex items-center justify-center">
+          <span class="text-xl">!</span>
+        </div>
+        <h2 class="text-lg sm:text-xl font-semibold text-sky-100">
+          Обратите внимание!
+        </h2>
+      </div>
+      <p class="text-sm sm:text-base leading-relaxed text-sky-100/90">
+        Силы взаимодействия двух тел равны по числовому значению,
+        противоположны по направлению, но не компенсируют друг друга.
+      </p>
+      <p class="text-sm sm:text-base leading-relaxed text-sky-100/90">
+        Сумма сил, равных по значению, но противоположных по направлению,
+        равна нулю, <span class="font-semibold text-cyan-200">только если они приложены
+        к одному и тому же телу</span>.
+      </p>
+    </section>
+
+    <!-- INTERESTING FACT + PHOTO -->
+    <section class="neon-card p-5 sm:p-7 space-y-5">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-teal-500/20 border border-teal-300/60 flex items-center justify-center">
+          <span class="text-lg">★</span>
+        </div>
+        <h2 class="text-lg sm:text-xl font-semibold text-teal-100">
+          Интересно знать!
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5 md:gap-8 items-center">
+        <!-- Text -->
+        <div class="space-y-3 text-sm sm:text-base leading-relaxed text-sky-100/90">
+          <p>
+            В истории техники записан случай, когда изобретатели упустили из виду
+            третий закон Ньютона. Он напомнил о себе, когда испытывали первый
+            вертолёт (геликоптер).
+          </p>
+          <p>
+            Так как несущий пропеллер вращался справа налево, то, в силу третьего
+            закона Ньютона, корпус вертолёта стремился вращаться в
+            противоположную сторону — слева направо. Вертолёт превращался в
+            летающую карусель, в которую не соглашался сесть ни один испытатель.
+          </p>
+          <p>
+            Этот недостаток устранили, установив на вертолёт два несущих
+            пропеллера, вращающихся в противоположных направлениях, или один
+            несущий пропеллер и вертикальный хвостовой винт. Теперь движение
+            двух винтов взаимно компенсировалось, а подъёмная сила,
+            направленная вверх, сохранялась.
+          </p>
+        </div>
+
+        <!-- Image -->
+        <figure class="relative group">
+          <div class="overflow-hidden rounded-2xl border border-cyan-400/60 shadow-[0_0_40px_rgba(56,189,248,0.8)]">
+            <img src="Рис.104.JPG" alt="Летящий вертолёт над мостом на закате"
+                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          </div>
+          <figcaption class="mt-2 text-xs sm:text-sm text-cyan-100/90 text-center">
+            Рис. 104. Летящий вертолёт
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="pt-2 pb-4 text-center text-[11px] sm:text-xs text-sky-400/70">
+      Страница-конспект по физике • HTML5 + ES6 + TailwindCSS + MathJax •
+      третий закон Ньютона в действии
+    </footer>
+  </div>
+
+  <!-- JS: toggle solutions -->
+  <script type="module">
+    const buttons = document.querySelectorAll('[data-solution-btn]');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.target;
+        const block = document.getElementById(id);
+        if (!block) return;
+
+        const isHidden = block.classList.contains('hidden');
+        block.classList.toggle('hidden');
+
+        btn.querySelector('span:last-child').textContent = isHidden ? '▲' : '▼';
+        btn.firstChild.textContent = isHidden
+          ? 'Скрыть решение'
+          : 'Показать решение';
+      });
+    });
+  </script>
+</body>
+</html>
